@@ -1,0 +1,14 @@
+// Successful service principal sign-ins from a list of IP addresses.
+// Author: Seán O'Farrell, https://cloud-secure.ai/
+// Run in Microsoft Defender XDR advanced hunting.
+// Replace the example addresses (documentation ranges) with your own indicators.
+let suspiciousIPs = dynamic(["203.0.113.10", "198.51.100.20"]);
+let lookback = 3d;
+EntraIdSpnSignInEvents
+| where Timestamp > ago(lookback)
+| where IPAddress in (suspiciousIPs)
+| where ErrorCode == 0
+| summarize SignIns = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp),
+    Resources = make_set(ResourceDisplayName, 20)
+    by ServicePrincipalName, ServicePrincipalId, ApplicationId, IPAddress
+| order by LastSeen desc

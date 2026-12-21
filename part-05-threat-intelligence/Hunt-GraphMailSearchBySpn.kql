@@ -1,0 +1,13 @@
+// Microsoft Graph mailbox and user enumeration requests made by service principals (app-only).
+// Author: Seán O'Farrell, https://cloud-secure.ai/
+// Run in a Log Analytics workspace that receives Microsoft Graph activity logs.
+let lookback = 3d;
+MicrosoftGraphActivityLogs
+| where TimeGenerated > ago(lookback)
+| where isnotempty(ServicePrincipalId) and isempty(UserId)
+| where RequestUri has_any ("/messages", "/mailFolders", "/users")
+| extend SearchTerm = extract(@"\$search=([^&]+)", 1, url_decode(RequestUri))
+| summarize Requests = count(), SearchTerms = make_set(SearchTerm, 20), IPs = make_set(IPAddress, 10),
+    FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated)
+    by AppId, ServicePrincipalId
+| order by Requests desc
