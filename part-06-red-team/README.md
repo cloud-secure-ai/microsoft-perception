@@ -2,7 +2,7 @@
 
 Blog post: coming soon.
 
-The Recon Agent needs read access to Microsoft Graph and to the Azure subscriptions it maps. Microsoft provides a PowerShell script that grants these to the agent's identity. Use Microsoft's current version of the script rather than a copy, because the permission set may change.
+The Recon Agent needs read access to Microsoft Graph and to the Azure subscriptions it maps. Microsoft provides a PowerShell script that grants these to the agent's identity, on the [Recon Agent page on Microsoft Learn](https://learn.microsoft.com/en-us/security/agentic-security/recon-agent) (Assign access). Use Microsoft's current version of the script rather than a copy, because the permission set may change.
 
 ## What the script grants (from our lab run)
 
