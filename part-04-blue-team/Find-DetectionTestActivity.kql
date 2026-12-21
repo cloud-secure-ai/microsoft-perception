@@ -1,0 +1,15 @@
+// Find Defender for Endpoint test alerts and the devices they were raised on.
+// Author: Seán O'Farrell, https://cloud-secure.ai/
+// Run in Microsoft Defender XDR advanced hunting.
+let lookback = 7d;
+AlertInfo
+| where Timestamp > ago(lookback)
+| where Title startswith "[Test Alert]"
+| join kind=inner (
+    AlertEvidence
+    | where Timestamp > ago(lookback)
+    | where EntityType == "Machine"
+    | distinct AlertId, DeviceName
+  ) on AlertId
+| project Timestamp, AlertId, Title, Severity, DeviceName
+| order by Timestamp desc

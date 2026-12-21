@@ -1,0 +1,8 @@
+// Find the Defender for Endpoint detection test command and what launched it.
+// Author: Seán O'Farrell, https://cloud-secure.ai/
+// Run in Microsoft Defender XDR advanced hunting.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where ProcessCommandLine has "test-MDATP-test"
+| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, ProcessCommandLine
+| order by Timestamp desc
